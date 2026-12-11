@@ -17,9 +17,9 @@ const companyLinks = [
 
 // TODO: اطلاعات واقعی خودت را جایگزین کن
 const contact = {
-  phone: "۰۲۱-۱۲۳۴۵۶۷۸",
-  email: "info@sayeh.example",
-  address: "تهران، خیابان نمونه، پلاک ۱",
+  phone: "۰۲۱",
+  email: "ُsayeartglass@gmail.com",
+  address: "ایران/تهران",
   instagram: "https://instagram.com/",
   telegram: "https://t.me/",
 };

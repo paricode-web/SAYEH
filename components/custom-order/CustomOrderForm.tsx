@@ -50,7 +50,7 @@ export default function CustomOrderForm() {
       className="space-y-5 border-2 border-ink bg-paper p-6 sm:p-8"
     >
       <div>
-        <label htmlFor="name" className={label}>اسم</label>
+        <label htmlFor="name" className={label}>نام و نام خواندگی</label>
         <input
           id="name"
           name="name"

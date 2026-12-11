@@ -1,6 +1,6 @@
 import Navbar from "@/components/layout/Navbar";
 import { prisma } from "@/lib/prisma";
-import Slider from "@/components/home/Slider";
+import Hero from "@/components/home/Hero";
 import ProductSlider from "@/components/home/ProductSwiper";
 import ProductCard from "@/components/home/ProductCard";
 import Input from "@/components/home/Input";
@@ -51,47 +51,25 @@ export default async function Home({ searchParams }: HomeProps) {
       {/* Main Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1500px] flex-col gap-10 px-4 pt-24 sm:gap-12 sm:px-6 sm:pt-28 lg:px-8">
 
-        {/* Brand Intro */}
-        <div className="w-full bg-ink p-6 text-center text-paper sm:p-10 md:p-16">
-
-          <img
-            src="/logos/mark-light.svg"
-            alt=""
-            className="mx-auto mb-6 h-12 w-12 sm:h-16 sm:w-16"
-          />
-
-          <h1 className="mb-3 text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
-           SAYEH
-          </h1>
-
-          <p className="mb-8 text-sm text-fog sm:text-base md:text-lg">
-            تلالو نور و رنگ روی شیشه‌های دست‌ساز
-          </p>
-
-          <div className="mx-auto w-full max-w-xl">
-            <Input />
-          </div>
+        {/* Hero */}
+        <Hero >
+          <Input />
 
           {/* Search Results */}
           {search && (
-            <div className="mx-auto mt-2 w-full max-w-xl overflow-hidden text-right">
+            <div className="mt-2 w-full overflow-hidden border-2 border-ink text-right">
               {products.map((product) => (
                 <Link
                   key={product.id}
                   href={`/product/${product.slug}`}
-                  className="block min-h-[48px] border-b border-fog bg-paper px-4 py-3 text-sm text-ink hover:bg-glass sm:text-base"
+                  className="block min-h-[48px] border-b border-fog bg-paper px-4 py-3 text-sm text-ink last:border-b-0 hover:bg-glass sm:text-base"
                 >
                   {product.name}
                 </Link>
               ))}
             </div>
           )}
-        </div>
-
-        {/* Main Slider */}
-        <div className="w-full">
-          <Slider />
-        </div>
+        </Hero>
 
         {/* Featured Products */}
         <section className="w-full">
@@ -118,7 +96,9 @@ export default async function Home({ searchParams }: HomeProps) {
             <Link href="/chatpage" className="btn px-8 py-4">
               محصول مناسب خود را پیدا کنید
             </Link>
-            <Link href="/custom-order" className="btn px-8 py-4">طرح خودت رو بساز</Link>
+            <Link href="/custom-order" className="btn px-8 py-4">
+              طرح خودت رو بساز
+            </Link>
           </div>
 
           <div id="gallery" className="mt-10">

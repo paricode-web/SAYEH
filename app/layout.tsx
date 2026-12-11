@@ -4,6 +4,7 @@ import AuthProvider from "./providers/AuthProvider";
 import type { Metadata } from "next";
 import { Toaster } from "react-hot-toast"
 import GlassCursor from "@/components/home/GlassCursor";
+import Script from "next/script";
 const katibeh = Katibeh({
   weight: ["400"],
   subsets: ["arabic", "latin"],
@@ -26,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
       <head>
-    <script
+    <Script
       dangerouslySetInnerHTML={{
         __html: `try{if(localStorage.getItem("sayeh-mode")==="night")document.documentElement.dataset.mode="night"}catch(e){}`,
       }}
